@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Transaction | Ledger{% endblock %}
+{% block heading %}Add Transaction{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="form-intro">
+        <h1>Add a Transaction</h1>
+        <p>Record your income or expenses to keep track of your money.</p>
+    </div>
+
+    <div class="content-card transaction-form-card">
+
+        <form method="POST" action="{{ url_for('add_transaction') }}">
+
+            <label for="transaction_type">Transaction Type</label>
+            <select id="transaction_type" name="transaction_type" required>
+                <option value="">Select transaction type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label for="amount">Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="Enter amount"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Bills">Bills</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Write a short description (optional)"
+                rows="3"
+            ></textarea>
+
+            <label for="transaction_date">Date</label>
+            <input
+                type="date"
+                id="transaction_date"
+                name="transaction_date"
+                value="{{ today }}"
+                required
+            >
+
+            <div class="form-actions">
+                <a href="{{ url_for('dashboard') }}" class="secondary-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-btn">
+                    Save Transaction
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

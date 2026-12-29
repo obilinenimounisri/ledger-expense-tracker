@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Ledger{% endblock %}
+
+{% block auth %}
+
+<div class="auth-card">
+
+    <a href="/" class="logo auth-logo">
+        <span>◈</span> Ledger
+    </a>
+
+    <div class="auth-icon">↗</div>
+
+    <h1>Welcome back!</h1>
+
+    <p class="auth-subtitle">
+        Sign in to manage your expenses.
+    </p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit" class="primary-btn">
+            Login
+        </button>
+
+    </form>
+
+    <p class="auth-footer">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+
+</div>
+
+{% endblock %}

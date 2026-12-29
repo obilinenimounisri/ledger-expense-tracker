@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Ledger - Expense Tracker{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+{% if session.get('user_id') %}
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            <span>◈</span> Ledger
+        </a>
+
+        <p class="nav-heading">MENU</p>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+            ▦ &nbsp; Dashboard
+        </a>
+
+        <a href="{{ url_for('add_transaction') }}"
+           class="nav-link {% if request.endpoint == 'add_transaction' %}active{% endif %}">
+            ＋ &nbsp; Add Transaction
+        </a>
+
+        <a href="{{ url_for('transactions') }}"
+           class="nav-link {% if request.endpoint == 'transactions' %}active{% endif %}">
+            ▤ &nbsp; Transactions
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-link logout">
+            ↪ &nbsp; Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            <span>✦</span>
+            <h4>Spend mindfully.</h4>
+            <p>Manage your money with confidence.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <small>PERSONAL FINANCE</small>
+                <h2>{% block heading %}Dashboard{% endblock %}</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-circle">
+                    {{ session.get('user_name', 'U')[0]|upper }}
+                </div>
+
+                <span>{{ session.get('user_name', 'User') }}</span>
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <!-- INDIVIDUAL PAGE CONTENT -->
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% else %}
+
+    <main class="auth-container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        {% block auth %}
+        {% endblock %}
+
+    </main>
+
+{% endif %}
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

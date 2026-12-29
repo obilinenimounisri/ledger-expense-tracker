@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Ledger{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Welcome back, {{ session.get('user_name', 'User') }}!</h1>
+        <p>Here's an overview of your financial activity.</p>
+    </div>
+    <a href="{{ url_for('add_transaction') }}" class="primary-btn">
+        + Add Transaction
+    </a>
+</div>
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+        <div class="summary-icon income-icon">↗</div>
+        <p>Total Income</p>
+        <h2>₹{{ "%.2f"|format(income) }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon expense-icon">↘</div>
+        <p>Total Expenses</p>
+        <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon balance-icon">◈</div>
+        <p>Available Balance</p>
+        <h2>₹{{ "%.2f"|format(balance) }}</h2>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="content-card chart-card">
+        <div class="card-heading">
+            <div>
+                <h3>Financial Overview</h3>
+                <p>Your monthly income and expenses</p>
+            </div>
+        </div>
+
+        <canvas id="activityChart"
+                data-chart='{{ chart_rows|tojson }}'></canvas>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Recent Transactions</h3>
+                <p>Your latest financial activity</p>
+            </div>
+            <a href="{{ url_for('transactions') }}">View All</a>
+        </div>
+
+        {% if recent %}
+            {% for transaction in recent %}
+            <div class="recent-item">
+
+                <div class="transaction-icon">
+                    {% if transaction.transaction_type == 'income' %}
+                        ↗
+                    {% else %}
+                        ↘
+                    {% endif %}
+                </div>
+
+                <div class="transaction-details">
+                    <strong>{{ transaction.category }}</strong>
+                    <small>{{ transaction.transaction_date }}</small>
+                </div>
+
+                <div class="transaction-amount
+                    {% if transaction.transaction_type == 'income' %}
+                        income-text
+                    {% else %}
+                        expense-text
+                    {% endif %}">
+                    {% if transaction.transaction_type == 'income' %}+{% else %}-{% endif %}
+                    ₹{{ "%.2f"|format(transaction.amount) }}
+                </div>
+
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No transactions yet.</p>
+                <a href="{{ url_for('add_transaction') }}">Add your first transaction</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}
